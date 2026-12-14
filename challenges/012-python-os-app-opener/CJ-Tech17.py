@@ -1,5 +1,6 @@
 import os
 import subprocess
+from urllib.parse import urlparse
 
 
 def open_path(path, expected_type):
@@ -52,6 +53,16 @@ def open_browser():
 
     if not url.startswith(("https://", "http://")):
         url = "https://" + url
+
+    parsed_url = urlparse(url)
+
+    if (
+        parsed_url.scheme not in ("http", "https")
+        or not parsed_url.hostname
+        or any(character.isspace() for character in url)
+    ):
+        print("\nError: Please enter a valid website address.")
+        return
 
     try:
         result = subprocess.run(
